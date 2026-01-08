@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Portal • Insta Funding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<div class="brand">
+<img src="Logo.png" alt="Insta Funding logo" class="brand-logo">
+<span class="brand-name">Admin Portal</span>
+</div>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+</nav>
+</header>
+<main class="section">
+<div class="container">
+<div id="alogin" class="apply-form">
+<h2>Admin Login</h2>
+<div class="form-row">
+<label for="a_email">Email</label>
+<input id="a_email" type="email" required>
+</div>
+<div class="form-row">
+<label for="a_pass">Password</label>
+<input id="a_pass" type="password" required>
+</div>
+<div class="form-actions">
+<button class="btn primary" id="aLoginBtn">Login</button>
+<div id="aLoginMsg"></div>
+</div>
+</div>
+<div id="adminDash" style="display:none">
+<div class="apply-form">
+<h2>Analytics</h2>
+<div class="calc-grid">
+<div><div class="calc-label">Clients</div><div class="calc-value" id="m_clients">0</div></div>
+<div><div class="calc-label">Pending Loans</div><div class="calc-value" id="m_pending">0</div></div>
+<div><div class="calc-label">Approved Loans</div><div class="calc-value" id="m_approved">0</div></div>
+<div><div class="calc-label">Rejected Loans</div><div class="calc-value" id="m_rejected">0</div></div>
+<div><div class="calc-label">Paid</div><div class="calc-value" id="m_paid">0</div></div>
+<div><div class="calc-label">Unpaid</div><div class="calc-value" id="m_unpaid">0</div></div>
+<div><div class="calc-label">Income</div><div class="calc-value" id="m_income">N$ 0</div></div>
+<div><div class="calc-label">Expense</div><div class="calc-value" id="m_expense">N$ 0</div></div>
+</div>
+</div>
+<div class="apply-form">
+<h2>Approvals</h2>
+<div id="approvals"></div>
+</div>
+<div class="apply-form">
+<h2>Income & Expense</h2>
+<div class="form-row">
+<label for="inc_amt">Income Amount (N$)</label>
+<input id="inc_amt" type="number" min="0" step="1">
+</div>
+<div class="form-actions">
+<button class="btn primary" id="addIncome">Add Income</button>
+</div>
+<div class="form-row">
+<label for="exp_amt">Expense Amount (N$)</label>
+<input id="exp_amt" type="number" min="0" step="1">
+</div>
+<div class="form-actions">
+<button class="btn primary" id="addExpense">Add Expense</button>
+</div>
+</div>
+<div class="apply-form">
+<h2>Reports</h2>
+<div class="form-actions">
+<button class="btn outline" id="exportCsv">Export Loans CSV</button>
+</div>
+<div id="reportTable"></div>
+</div>
+<div class="apply-form">
+<h2>Human Resource</h2>
+<div class="form-row">
+<label for="hr_name">Name</label>
+<input id="hr_name" type="text">
+</div>
+<div class="form-row">
+<label for="hr_role">Role</label>
+<input id="hr_role" type="text">
+</div>
+<div class="form-actions">
+<button class="btn primary" id="addStaff">Add Staff</button>
+</div>
+<div id="staffList"></div>
+</div>
+<div class="apply-form">
+<h2>Reminders</h2>
+<div id="remindersList"></div>
+</div>
+<div class="apply-form">
+<h2>Settings</h2>
+<div class="form-row">
+<label for="wa_token">WhatsApp API Token</label>
+<input id="wa_token" type="text">
+</div>
+<div class="form-row">
+<label for="wa_phone_id">WhatsApp Phone Number ID</label>
+<input id="wa_phone_id" type="text">
+</div>
+<div class="form-row">
+<label for="db_driver">Database Driver</label>
+<select id="db_driver">
+  <option value="mysql">MySQL</option>
+  <option value="sqlite">SQLite</option>
+</select>
+</div>
+<div class="form-row">
+<label for="db_host">MySQL Host</label>
+<input id="db_host" type="text" placeholder="127.0.0.1">
+</div>
+<div class="form-row">
+<label for="db_port">MySQL Port</label>
+<input id="db_port" type="number" placeholder="3306">
+</div>
+<div class="form-row">
+<label for="db_name">MySQL Database</label>
+<input id="db_name" type="text" placeholder="insta">
+</div>
+<div class="form-row">
+<label for="db_user">MySQL User</label>
+<input id="db_user" type="text" placeholder="root">
+</div>
+<div class="form-row">
+<label for="db_pass">MySQL Password</label>
+<input id="db_pass" type="password" placeholder="">
+</div>
+<div class="form-row">
+<label for="smtp_host">SMTP Host</label>
+<input id="smtp_host" type="text">
+</div>
+<div class="form-row">
+<label for="smtp_port">SMTP Port</label>
+<input id="smtp_port" type="number">
+</div>
+<div class="form-row">
+<label for="smtp_user">SMTP User</label>
+<input id="smtp_user" type="text">
+</div>
+<div class="form-row">
+<label for="smtp_pass">SMTP Password</label>
+<input id="smtp_pass" type="password">
+</div>
+<div class="form-row">
+<label for="smtp_from">SMTP From Email</label>
+<input id="smtp_from" type="email">
+</div>
+<div class="form-row">
+<label><input id="smtp_tls" type="checkbox"> Use TLS (STARTTLS)</label>
+</div>
+<div class="form-actions">
+<button class="btn primary" id="saveCfg">Save Settings</button>
+<input id="test_email" type="email" placeholder="Test email">
+<button class="btn outline" id="sendTestEmail">Send Test Email</button>
+<button class="btn outline" id="createDb">Create Database</button>
+<div id="dbMsg"></div>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn outline" id="aLogoutBtn">Logout</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<img src="Sticker.png" alt="Insta Funding badge" class="footer-badge">
+<div>© <span id="year"></span> Insta Funding Financial Services</div>
+</div>
+</footer>
+<script>
+const yearEl=document.getElementById('year');if(yearEl){yearEl.textContent=new Date().getFullYear()}
+function money(n){return 'N$ '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+const aLogin=document.getElementById('alogin');const adminDash=document.getElementById('adminDash');const a_email=document.getElementById('a_email');const a_pass=document.getElementById('a_pass');const aLoginBtn=document.getElementById('aLoginBtn');const aLoginMsg=document.getElementById('aLoginMsg');const aLogoutBtn=document.getElementById('aLogoutBtn');const approvals=document.getElementById('approvals');const addIncome=document.getElementById('addIncome');const addExpense=document.getElementById('addExpense');const inc_amt=document.getElementById('inc_amt');const exp_amt=document.getElementById('exp_amt');const exportCsv=document.getElementById('exportCsv');const reportTable=document.getElementById('reportTable');const addStaff=document.getElementById('addStaff');const hr_name=document.getElementById('hr_name');const hr_role=document.getElementById('hr_role');const staffList=document.getElementById('staffList');const m_clients=document.getElementById('m_clients');const m_pending=document.getElementById('m_pending');const m_approved=document.getElementById('m_approved');const m_rejected=document.getElementById('m_rejected');const m_paid=document.getElementById('m_paid');const m_unpaid=document.getElementById('m_unpaid');const m_income=document.getElementById('m_income');const m_expense=document.getElementById('m_expense');const remindersList=document.getElementById('remindersList');const wa_token=document.getElementById('wa_token');const wa_phone_id=document.getElementById('wa_phone_id');const saveCfg=document.getElementById('saveCfg');const smtp_host=document.getElementById('smtp_host');const smtp_port=document.getElementById('smtp_port');const smtp_user=document.getElementById('smtp_user');const smtp_pass=document.getElementById('smtp_pass');const smtp_from=document.getElementById('smtp_from');const smtp_tls=document.getElementById('smtp_tls');const test_email=document.getElementById('test_email');const sendTestEmail=document.getElementById('sendTestEmail');const db_driver=document.getElementById('db_driver');const db_host=document.getElementById('db_host');const db_port=document.getElementById('db_port');const db_name=document.getElementById('db_name');const db_user=document.getElementById('db_user');const db_pass=document.getElementById('db_pass');const createDb=document.getElementById('createDb');const dbMsg=document.getElementById('dbMsg');
+function fd(o){const f=new URLSearchParams();Object.entries(o).forEach(([k,v])=>f.append(k,String(v)));return f}
+function at(){try{return JSON.parse(localStorage.getItem('admin_session')||'null')}catch(e){return null}}
+function sat(v){localStorage.setItem('admin_session',JSON.stringify(v))}
+function aup(){const me=at();if(!me){aLogin.style.display='grid';adminDash.style.display='none';return}aLogin.style.display='none';adminDash.style.display='grid';refreshAll()}
+aLoginBtn.addEventListener('click',()=>{aLoginMsg.textContent='';fetch('api.php',{method:'POST',body:fd({action:'admin_login',email:a_email.value.trim().toLowerCase(),password:a_pass.value})}).then(r=>r.json()).then(x=>{if(x.error){aLoginMsg.textContent='Invalid credentials';return}sat(x);aup()}).catch(()=>aLoginMsg.textContent='Error')})
+aLogoutBtn.addEventListener('click',()=>{localStorage.removeItem('admin_session');aup()})
+function refreshAll(){refreshMetrics();refreshApprovals();refreshReports();refreshStaff();refreshReminders()}
+function refreshMetrics(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'metrics',token:me.token})}).then(r=>r.json()).then(m=>{m_clients.textContent=m.clients;m_pending.textContent=m.pending;m_approved.textContent=m.approved;m_rejected.textContent=m.rejected;m_paid.textContent=m.paid;m_unpaid.textContent=m.unpaid;m_income.textContent=money(m.income);m_expense.textContent=money(m.expense)})}
+function refreshApprovals(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'approvals_list',token:me.token})}).then(r=>r.json()).then(rows=>{approvals.innerHTML=(rows||[]).map(l=>`<div class="form-row"><div>${l.name||''} • ${l.cid||''}</div><div>${money(l.amount)} • ${l.status}${l.repayment_date?` • ${(()=>{const d=new Date(l.repayment_date);const left=Math.ceil((d.getTime()-Date.now())/86400000);return left<0?`Overdue ${Math.abs(left)}`:`${left} days`})()}`:''}</div><div>${[l.docs_id?`<a href="${l.docs_id}" target="_blank">ID</a>`:'',l.docs_bank?`<a href="${l.docs_bank}" target="_blank">Bank</a>`:'',l.docs_face?`<a href="${l.docs_face}" target="_blank">Face</a>`:''].filter(Boolean).join(' • ')}</div><div><button class="btn primary" data-act="approve" data-id="${l.loan_id}">Approve</button> <button class="btn outline" data-act="reject" data-id="${l.loan_id}">Reject</button> <button class="btn primary" data-act="paid" data-id="${l.loan_id}">Mark Paid</button> <input type="number" min="1" max="5" step="1" value="${l.rating||''}" data-act="rate" data-cid="${l.cid}" style="width:80px"></div></div>`).join('')||'No applications'})}
+approvals.addEventListener('click',e=>{const t=e.target;if(t.tagName!=='BUTTON')return;const me=at();const act=t.getAttribute('data-act');const id=t.getAttribute('data-id');fetch('api.php',{method:'POST',body:fd({action:act,token:me.token,loan_id:id})}).then(r=>r.json()).then(()=>refreshAll())})
+approvals.addEventListener('input',e=>{const t=e.target;if(t.getAttribute('data-act')!=='rate')return;const me=at();const cid=t.getAttribute('data-cid');const rating=parseInt(t.value||'0');fetch('api.php',{method:'POST',body:fd({action:'rate_client',token:me.token,client_id:cid,rating})}).then(r=>r.json()).then(()=>refreshAll())})
+addIncome.addEventListener('click',()=>{const me=at();const amt=parseFloat(inc_amt.value||'0');if(!(amt>0))return;fetch('api.php',{method:'POST',body:fd({action:'add_income',token:me.token,amount:amt})}).then(r=>r.json()).then(()=>{inc_amt.value='';refreshAll()})})
+addExpense.addEventListener('click',()=>{const me=at();const amt=parseFloat(exp_amt.value||'0');if(!(amt>0))return;fetch('api.php',{method:'POST',body:fd({action:'add_expense',token:me.token,amount:amt})}).then(r=>r.json()).then(()=>{exp_amt.value='';refreshAll()})})
+function refreshReports(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'report_list',token:me.token})}).then(r=>r.json()).then(loans=>{reportTable.innerHTML=(loans||[]).map(l=>`<div class="form-row"><div>${l.client_name||''} • ${l.client_id||''}</div><div>${money(l.amount)} • ${l.status} • ${l.paid?'Paid':'Unpaid'}</div></div>`).join('')||'No data'})}
+exportCsv.addEventListener('click',()=>{const me=at();fetch('api.php',{method:'POST',body:fd({action:'report_list',token:me.token})}).then(r=>r.json()).then(loans=>{const csv=['ClientID,ClientName,Amount,Status,RepaymentDate,Paid'].concat((loans||[]).map(l=>[l.client_id||'',l.client_name||'',l.amount||'',l.status||'',l.repayment_date||'',l.paid?'Yes':'No'].map(x=>String(x).replace(/,/g,';')).join(','))).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='loans.csv';a.click()})})
+function refreshStaff(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'staff_list',token:me.token})}).then(r=>r.json()).then(staff=>{staffList.innerHTML=(staff||[]).map(st=>`<div class="form-row"><div>${st.name}</div><div>${st.role}</div></div>`).join('')||'No staff'})}
+addStaff.addEventListener('click',()=>{const me=at();const name=hr_name.value.trim();const role=hr_role.value.trim();if(!name||!role)return;fetch('api.php',{method:'POST',body:fd({action:'add_staff',token:me.token,name,role})}).then(r=>r.json()).then(()=>{hr_name.value='';hr_role.value='';refreshStaff()})})
+function refreshReminders(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'reminders',token:me.token})}).then(r=>r.json()).then(rows=>{remindersList.innerHTML=(rows||[]).sort((a,b)=>a.days-b.days).map(n=>{const d=n.days<0?`Overdue ${Math.abs(n.days)}`:`${n.days} days`;const msg=`Hello Insta Funding,%0AClient: ${encodeURIComponent(n.name||'')}%0AID: ${encodeURIComponent(n.client_id||'')}%0ALoan: N$ ${encodeURIComponent(n.amount||'')}%0AStatus: ${encodeURIComponent(n.status)}%0ARepay: ${encodeURIComponent(n.repayment_date||'')}`;const wa=`https://wa.me/${encodeURIComponent((n.phone||'').replace(/[^0-9]/g,''))}?text=${msg}`;const body=`Client: ${n.name||''}%0D%0AID: ${n.client_id||''}%0D%0ALoan: N$ ${n.amount||''}%0D%0AStatus: ${n.status}%0D%0ARepay: ${n.repayment_date||''}`;const mail=`mailto:${n.email||''}?subject=Loan%20Reminder&body=${body}`;return `<div class="form-row"><div>${n.name||''} • ${n.client_id||''}</div><div>${d}</div><div><a class="btn outline" href="${wa}" target="_blank">WhatsApp</a> <a class="btn outline" href="${mail}">Email</a> <button class="btn primary" data-act="srv-wa" data-cid="${n.client_id}">Send WhatsApp (Server)</button> <button class="btn primary" data-act="srv-email" data-cid="${n.client_id}">Send Email (Server)</button></div></div>`}).join('')||'No reminders'})}
+remindersList.addEventListener('click',e=>{const t=e.target;const act=t.getAttribute('data-act');if(!act)return;const me=at();const cid=t.getAttribute('data-cid');if(act==='srv-wa'){fetch('api.php',{method:'POST',body:fd({action:'send_whatsapp',token:me.token,client_id:cid})}).then(r=>r.json()).then(()=>refreshReminders())}if(act==='srv-email'){fetch('api.php',{method:'POST',body:fd({action:'email_reminder',token:me.token,client_id:cid})}).then(r=>r.json()).then(()=>refreshReminders())}})
+function loadCfg(){const me=at();fetch('api.php',{method:'POST',body:fd({action:'get_config',token:me.token})}).then(r=>r.json()).then(c=>{wa_token.value=c.wa_token||'';wa_phone_id.value=c.wa_phone_id||'';smtp_host.value=c.smtp_host||'';smtp_port.value=c.smtp_port||'';smtp_user.value=c.smtp_user||'';smtp_pass.value=c.smtp_pass||'';smtp_from.value=c.smtp_from||'';smtp_tls.checked=(c.smtp_tls==='1'||c.smtp_tls===true);db_driver.value=c.db_driver||'mysql';db_host.value=c.db_host||'127.0.0.1';db_port.value=c.db_port||'3306';db_name.value=c.db_name||'insta';db_user.value=c.db_user||'root';db_pass.value=c.db_pass||''})}
+saveCfg.addEventListener('click',()=>{const me=at();fetch('api.php',{method:'POST',body:fd({action:'set_config',token:me.token,wa_token:wa_token.value.trim(),wa_phone_id:wa_phone_id.value.trim(),smtp_host:smtp_host.value.trim(),smtp_port:smtp_port.value.trim(),smtp_user:smtp_user.value.trim(),smtp_pass:smtp_pass.value.trim(),smtp_from:smtp_from.value.trim(),smtp_tls:smtp_tls.checked?'1':'0',db_driver:db_driver.value,db_host:db_host.value.trim(),db_port:db_port.value.trim(),db_name:db_name.value.trim(),db_user:db_user.value.trim(),db_pass:db_pass.value.trim()})}).then(r=>r.json()).then(()=>loadCfg())})
+createDb.addEventListener('click',()=>{const me=at();dbMsg.textContent='';fetch('api.php',{method:'POST',body:fd({action:'setup_mysql',token:me.token})}).then(r=>r.json()).then(x=>{dbMsg.textContent=x.ok?'Database ready':'Error'}).catch(()=>dbMsg.textContent='Error')})
+sendTestEmail.addEventListener('click',()=>{const me=at();if(!test_email.value.trim())return;fetch('api.php',{method:'POST',body:fd({action:'email_test',token:me.token,to:test_email.value.trim()})}).then(r=>r.json())})
+aup()
+loadCfg()
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal • Insta Funding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<div class="brand">
+<img src="Logo.png" alt="Insta Funding logo" class="brand-logo">
+<span class="brand-name">Client Portal</span>
+</div>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+</nav>
+</header>
+<main class="section">
+<div class="container">
+<div id="auth">
+<div class="apply-form" id="registerForm">
+<h2>Register</h2>
+<div class="form-row">
+<label for="r_name">Full Name</label>
+<input id="r_name" type="text" required>
+ </div>
+<div class="form-row">
+<label for="r_email">Email</label>
+<input id="r_email" type="email" required>
+ </div>
+<div class="form-row">
+<label for="r_phone">Phone</label>
+<input id="r_phone" type="tel" required>
+ </div>
+<div class="form-row">
+<label for="r_pass">Password</label>
+<input id="r_pass" type="password" required>
+ </div>
+<div class="form-actions">
+<button class="btn primary" id="registerBtn">Create Account</button>
+<div id="registerMsg"></div>
+</div>
+</div>
+<div class="apply-form" id="loginForm">
+<h2>Login</h2>
+<div class="form-row">
+<label for="l_email">Email</label>
+<input id="l_email" type="email" required>
+ </div>
+<div class="form-row">
+<label for="l_pass">Password</label>
+<input id="l_pass" type="password" required>
+ </div>
+<div class="form-actions">
+<button class="btn primary" id="loginBtn">Login</button>
+<div id="loginMsg"></div>
+</div>
+</div>
+</div>
+<div id="dash" style="display:none">
+<div class="apply-form">
+<h2>Welcome</h2>
+<div class="form-row">
+<label>Client ID</label>
+<input id="clientId" type="text" readonly>
+</div>
+<div class="form-row">
+<label>Name</label>
+<input id="clientName" type="text" readonly>
+</div>
+</div>
+<div class="apply-form">
+<h2>Upload Documents</h2>
+<div class="form-row">
+<label for="doc_id">ID/Passport</label>
+<input id="doc_id" type="file" accept=".jpg,.jpeg,.png,.pdf">
+</div>
+<div class="form-row">
+<label for="doc_bank">Bank Statement</label>
+<input id="doc_bank" type="file" accept=".jpg,.jpeg,.png,.pdf">
+</div>
+<div class="form-row">
+<label for="doc_face">Facial Identify</label>
+<input id="doc_face" type="file" accept=".jpg,.jpeg,.png">
+</div>
+<div class="form-actions">
+<button class="btn primary" id="saveDocs">Save Documents</button>
+<div id="docsMsg"></div>
+</div>
+</div>
+<div class="apply-form">
+<h2>Apply For Loan</h2>
+<div class="form-row">
+<label for="loan_amt">Amount (N$)</label>
+<input id="loan_amt" type="number" min="0" step="50" required>
+</div>
+<div class="form-row">
+<label for="loan_date">Repayment Date</label>
+<input id="loan_date" type="date" required>
+</div>
+<div class="form-row">
+<label for="loan_purpose">Purpose / Notes</label>
+<textarea id="loan_purpose" rows="3"></textarea>
+</div>
+<div class="form-actions">
+<button class="btn primary" id="applyLoan">Submit Application</button>
+<div id="loanMsg"></div>
+</div>
+</div>
+<div class="apply-form">
+<h2>Loan Status</h2>
+<div class="form-row">
+<label>Status</label>
+<input id="loanStatus" type="text" readonly>
+</div>
+<div class="form-row">
+<label>Days Left To Repay</label>
+<input id="daysLeft" type="text" readonly>
+</div>
+<div class="form-actions">
+<a class="btn outline" id="waReminder" target="_blank">WhatsApp Reminder</a>
+<a class="btn outline" id="emailReminder">Email Reminder</a>
+</div>
+</div>
+<div class="form-actions">
+<button class="btn outline" id="logoutBtn">Logout</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<img src="Sticker.png" alt="Insta Funding badge" class="footer-badge">
+<div>© <span id="year"></span> Insta Funding Financial Services</div>
+</div>
+</footer>
+<script>
+const yearEl=document.getElementById('year');if(yearEl){yearEl.textContent=new Date().getFullYear()}
+const registerBtn=document.getElementById('registerBtn');const loginBtn=document.getElementById('loginBtn');const registerMsg=document.getElementById('registerMsg');const loginMsg=document.getElementById('loginMsg');const r_name=document.getElementById('r_name');const r_email=document.getElementById('r_email');const r_phone=document.getElementById('r_phone');const r_pass=document.getElementById('r_pass');const l_email=document.getElementById('l_email');const l_pass=document.getElementById('l_pass');const auth=document.getElementById('auth');const dash=document.getElementById('dash');const clientIdEl=document.getElementById('clientId');const clientNameEl=document.getElementById('clientName');const saveDocs=document.getElementById('saveDocs');const docsMsg=document.getElementById('docsMsg');const doc_id=document.getElementById('doc_id');const doc_bank=document.getElementById('doc_bank');const doc_face=document.getElementById('doc_face');const applyLoan=document.getElementById('applyLoan');const loan_amt=document.getElementById('loan_amt');const loan_date=document.getElementById('loan_date');const loan_purpose=document.getElementById('loan_purpose');const loanMsg=document.getElementById('loanMsg');const loanStatus=document.getElementById('loanStatus');const daysLeft=document.getElementById('daysLeft');const waReminder=document.getElementById('waReminder');const emailReminder=document.getElementById('emailReminder');const logoutBtn=document.getElementById('logoutBtn');
+function t(){try{return JSON.parse(localStorage.getItem('client_session')||'null')}catch(e){return null}}
+function st(v){localStorage.setItem('client_session',JSON.stringify(v))}
+function fd(o){const f=new URLSearchParams();Object.entries(o).forEach(([k,v])=>f.append(k,String(v)));return f}
+function up(){
+ const me=t();if(!me){auth.style.display='grid';dash.style.display='none';return}
+ auth.style.display='none';dash.style.display='grid';clientIdEl.value=me.id;clientNameEl.value=me.name;refLoan()
+}
+function refLoan(){
+ const me=t();if(!me){return}
+ fetch('api.php',{method:'POST',body:fd({action:'loan_status',token:me.token})}).then(r=>r.json()).then(l=>{
+  if(!l||l.status==='none'){loanStatus.value='No application';daysLeft.value='N/A';waReminder.href='#';emailReminder.href=`mailto:${me.email}`;return}
+  loanStatus.value=l.status;const d=l.repayment_date?new Date(l.repayment_date):null;if(d){const ms=d.getTime()-Date.now();const dd=Math.ceil(ms/86400000);daysLeft.value=dd<0?`Overdue by ${Math.abs(dd)} days`:`${dd} days`}else{daysLeft.value='N/A'}
+  const msg=`Hello Insta Funding,%0AClient: ${encodeURIComponent(me.name)}%0AID: ${encodeURIComponent(me.id)}%0ALoan: N$ ${encodeURIComponent(l.amount||'')}%0AStatus: ${encodeURIComponent(l.status)}%0ARepay: ${encodeURIComponent(l.repayment_date||'')}`;waReminder.href=`https://wa.me/${encodeURIComponent(me.phone.replace(/[^0-9]/g,''))}?text=${msg}`;const body=`Client: ${me.name}%0D%0AID: ${me.id}%0D%0ALoan: N$ ${l.amount||''}%0D%0AStatus: ${l.status}%0D%0ARepay: ${l.repayment_date||''}`;emailReminder.href=`mailto:${me.email}?subject=Loan%20Reminder&body=${body}`
+ })
+}
+registerBtn.addEventListener('click',()=>{
+ const name=r_name.value.trim();const email=r_email.value.trim().toLowerCase();const phone=r_phone.value.trim();const password=r_pass.value;registerMsg.textContent='';if(!name||!email||!phone||!password){registerMsg.textContent='Fill all fields';return}
+ fetch('api.php',{method:'POST',body:fd({action:'register',name,email,phone,password})}).then(r=>r.json()).then(x=>{if(x.error){registerMsg.textContent=x.error;return}st(x);registerMsg.textContent='Account created';up()}).catch(()=>registerMsg.textContent='Error')
+});
+loginBtn.addEventListener('click',()=>{
+ const email=l_email.value.trim().toLowerCase();const password=l_pass.value;loginMsg.textContent='';fetch('api.php',{method:'POST',body:fd({action:'login',email,password})}).then(r=>r.json()).then(x=>{if(x.error){loginMsg.textContent='Invalid credentials';return}st(x);up()}).catch(()=>loginMsg.textContent='Error')
+});
+logoutBtn.addEventListener('click',()=>{localStorage.removeItem('client_session');up()});
+saveDocs.addEventListener('click',()=>{
+ const me=t();if(!me){docsMsg.textContent='Login required';return}
+ const idf=doc_id.files[0];const bankf=doc_bank.files[0];const facef=doc_face.files[0];docsMsg.textContent='';
+ const form=new FormData();form.append('action','upload_docs');form.append('token',me.token);if(idf){form.append('docs_id',idf)}if(bankf){form.append('docs_bank',bankf)}if(facef){form.append('docs_face',facef)}
+ fetch('api.php',{method:'POST',body:form}).then(r=>r.json()).then(x=>{docsMsg.textContent=x.ok?'Saved':'Error'}).catch(()=>docsMsg.textContent='Error')
+});
+applyLoan.addEventListener('click',()=>{
+ const me=t();if(!me){loanMsg.textContent='Login required';return}
+ const amount=parseFloat(loan_amt.value||'0');const repayment_date=loan_date.value;const purpose=loan_purpose.value||'';loanMsg.textContent='';if(!(amount>0)&&!repayment_date){loanMsg.textContent='Enter amount and date';return}
+ fetch('api.php',{method:'POST',body:fd({action:'apply_loan',token:me.token,amount,repayment_date,purpose})}).then(r=>r.json()).then(x=>{loanMsg.textContent=x.ok?'Submitted':'Error';refLoan()}).catch(()=>loanMsg.textContent='Error')
+});
+up()
+</script>
+</body>
+</html>

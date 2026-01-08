@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insta Funding Application Form</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#102a12}
+  h1{margin:0 0 8px;color:#126a2a}
+  .muted{color:#577760}
+  .section{margin:18px 0;padding:12px;border:1px solid #e6efe8;border-radius:8px}
+  label{display:block;font-weight:700;margin:10px 0 6px}
+  input,textarea{width:100%;padding:10px;border:1px solid #cfe3d3;border-radius:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .small{font-size:12px}
+  @page { size: A4; margin: 16mm; }
+  @media print {
+    body{margin:0}
+    .section{page-break-inside: avoid}
+  }
+</style>
+</head>
+<body>
+<h1>Insta Funding Financial Services</h1>
+<div class="muted">Windhoek, Namibia • Email: instafundsmart@gmail.com • Tel: +264 81 751 4380 / +264 85 750 4627</div>
+
+<div class="section">
+<h2>Applicant Details</h2>
+<label>Full Name</label>
+<input type="text">
+<div class="grid">
+  <div>
+    <label>ID/Passport</label>
+    <input type="text">
+  </div>
+  <div>
+    <label>Employer</label>
+    <input type="text">
+  </div>
+  <div>
+    <label>Email</label>
+    <input type="email">
+  </div>
+  <div>
+    <label>Phone</label>
+    <input type="tel">
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h2>Loan Request</h2>
+<div class="grid">
+  <div>
+    <label>Amount (N$)</label>
+    <input type="number">
+  </div>
+  <div>
+    <label>Repayment Date</label>
+    <input type="date">
+  </div>
+</div>
+<label>Purpose / Notes</label>
+<textarea rows="4"></textarea>
+<div class="small muted">Interest rate: 30%. No hidden fees. Transparent and confidential service.</div>
+</div>
+
+<div class="section">
+<h2>Requirements Checklist</h2>
+<ul>
+  <li>Permanent employment</li>
+  <li>Copy of ID/Passport</li>
+  <li>Latest payslips</li>
+  <li>Three months bank statements</li>
+  <li>Proof of residence (if requested)</li>
+</ul>
+</div>
+
+<div class="muted small">Sign and submit this form with required documents to instafundsmart@gmail.com or via WhatsApp at +264817514380.</div>
+<script>
+  if (location.search.includes('print')) {
+    setTimeout(() => window.print(), 300);
+  }
+</script>
+</body>
+</html>
